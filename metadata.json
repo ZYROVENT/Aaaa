@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel Protocol — 3D Tactical FPS",
+  "description": "High-fidelity 3D first-person shooter with articulated character rigs, procedural animations, PBR materials, and tactical wave combat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-mc: 'Pixelify Sans', 'Chakra Petch', system-ui, sans-serif;
+    --font-mc-title: 'Press Start 2P', 'Pixelify Sans', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    font-family: var(--font-sans);
+    background-color: #080b10;
+    color: #f1f5f9;
+  }
+
+  canvas {
+    touch-action: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Minecraft-style title menu                                          */
+/* ------------------------------------------------------------------ */
+
+.font-mc {
+  font-family: var(--font-mc);
+}
+
+.font-mc-title {
+  font-family: var(--font-mc-title);
+  letter-spacing: 0.02em;
+}
+
+.mc-overlay {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(70, 110, 60, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(6, 9, 13, 0.94), rgba(6, 9, 13, 0.78) 42%, rgba(6, 9, 13, 0.95));
+}
+
+.mc-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 32px, transparent 32px 64px);
+  opacity: 0.55;
+}
+
+/* Panels: dark stone with hard bevels, no rounded corners */
+.mc-panel {
+  background-color: #202020;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(0, 0, 0, 0.25));
+  border: 3px solid #080808;
+  border-radius: 0;
+  box-shadow:
+    inset 3px 3px 0 0 #4a4a4a,
+    inset -3px -3px 0 0 #111111,
+    0 5px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+.mc-panel-light {
+  background-color: #c6c6c6;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.12));
+  border: 3px solid #080808;
+  border-radius: 0;
+  box-shadow:
+    inset 3px 3px 0 0 #ffffff,
+    inset -3px -3px 0 0 #555555,
+    0 5px 0 0 rgba(0, 0, 0, 0.45);
+  color: #2b2b2b;
+}
+
+.mc-inset {
+  background-color: #0b0b0b;
+  border: 2px solid #4a4a4a;
+  box-shadow: inset 2px 2px 0 0 #000000, inset -2px -2px 0 0 #2a2a2a;
+  border-radius: 0;
+}
+
+/* Buttons: the classic grey Minecraft slab */
+.mc-btn {
+  font-family: var(--font-mc);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: #f4f4f4;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+  background-color: #6b6b6b;
+  border: 3px solid #080808;
+  border-radius: 0;
+  box-shadow: inset 2px 2px 0 0 #a3a3a3, inset -2px -2px 0 0 #3f3f3f;
+  transition: background-color 80ms linear, box-shadow 80ms linear, color 80ms linear;
+  cursor: pointer;
+  line-height: 1.1;
+}
+
+.mc-btn:hover:not(:disabled) {
+  background-color: #7c87b2;
+  box-shadow: inset 2px 2px 0 0 #bcc5e4, inset -2px -2px 0 0 #454d70;
+  color: #ffffff;
+}
+
+.mc-btn:active:not(:disabled) {
+  box-shadow: inset -2px -2px 0 0 #a3a3a3, inset 2px 2px 0 0 #3f3f3f;
+  transform: translateY(1px);
+}
+
+.mc-btn:focus-visible {
+  outline: 3px solid #f6e27a;
+  outline-offset: 2px;
+}
+
+.mc-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.mc-btn-active {
+  background-color: #3d6ba8 !important;
+  box-shadow: inset 2px 2px 0 0 #7fa8da, inset -2px -2px 0 0 #1f3d63 !important;
+  color: #ffffff !important;
+}
+
+.mc-btn-primary {
+  background-color: #4d8c2a;
+  box-shadow: inset 2px 2px 0 0 #8ed15f, inset -2px -2px 0 0 #2a5017;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #22400f;
+}
+
+.mc-btn-primary:hover:not(:disabled) {
+  background-color: #5aa734;
+  box-shadow: inset 2px 2px 0 0 #a3e074, inset -2px -2px 0 0 #2f5c19;
+}
+
+.mc-btn-secondary {
+  background-color: #4b4b4b;
+  box-shadow: inset 2px 2px 0 0 #7a7a7a, inset -2px -2px 0 0 #2a2a2a;
+}
+
+.mc-icon-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 640px) {
+  .mc-icon-btn {
+    width: auto;
+    height: auto;
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+.mc-input {
+  font-family: var(--font-mc);
+  background-color: #0d0d0d;
+  border: 2px solid #8b8b8b;
+  border-radius: 0;
+  color: #ffffff;
+  box-shadow: inset 2px 2px 0 0 rgba(0, 0, 0, 0.75);
+  outline: none;
+}
+
+.mc-input::placeholder {
+  color: #8f8f8f;
+}
+
+.mc-input:focus {
+  border-color: #ffffff;
+  box-shadow: inset 2px 2px 0 0 rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(246, 226, 122, 0.7);
+}
+
+/* Inventory-like slot */
+.mc-slot {
+  background-color: #8b8b8b;
+  border: 2px solid #373737;
+  box-shadow: inset 2px 2px 0 0 #373737, inset -2px -2px 0 0 #ffffff;
+  border-radius: 0;
+  color: #1f1f1f;
+}
+
+.mc-slot-active {
+  background-color: #c8dc9b;
+  box-shadow: inset 2px 2px 0 0 #373737, inset -2px -2px 0 0 #ffffff, 0 0 0 2px #f6e27a;
+}
+
+/* Pixel divider */
+.mc-divider {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #3a3a3a 0 6px, #232323 6px 12px);
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+.mc-title-shadow {
+  color: #e9ece7;
+  text-shadow:
+    3px 3px 0 #2c2c2c,
+    6px 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+.mc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #6b6b6b #141414;
+}
+
+.mc-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.mc-scroll::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+.mc-scroll::-webkit-scrollbar-thumb {
+  background: #6b6b6b;
+  border: 2px solid #141414;
+}

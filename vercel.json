@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/api/mp/health", "destination": "https://arcade-z.onrender.com/health" },
+    { "source": "/api/mp/(.*)", "destination": "https://arcade-z.onrender.com/api/$1" },
+    { "source": "/viewer.html", "destination": "/viewer.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
